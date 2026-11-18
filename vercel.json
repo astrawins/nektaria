@@ -1,0 +1,170 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "site",
+  "trailingSlash": true,
+  "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.drlamprinaki.gr"
+        }
+      ],
+      "destination": "https://drlamprinaki.gr/$1",
+      "permanent": true
+    },
+    {
+      "source": "/viografiko/",
+      "destination": "/plastikos-xeirourgos/",
+      "permanent": true
+    },
+    {
+      "source": "/arxiki/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/plastiki-xeirourgiki/prosopo/anaimakti-vlefaroplastiki/",
+      "destination": "/plastiki-xeirourgiki/prosopo/vlefaroplastiki/",
+      "permanent": true
+    },
+    {
+      "source": "/plastiki-xeirourgiki/prosopo/anaimakti-geneioplastiki/",
+      "destination": "/plastiki-xeirourgiki/prosopo/geneioplastiki-pogonoplastiki/",
+      "permanent": true
+    },
+    {
+      "source": "/plastiki-xeirourgiki/soma/anaimakti-lipoanarrofisi/",
+      "destination": "/plastiki-xeirourgiki/soma/lipoanarrofisi/",
+      "permanent": true
+    },
+    {
+      "source": "/plastiki-xeirourgiki/prosopo/afairesi-elion-spilon-prosopou/",
+      "destination": "/plastiki-xeirourgiki/prosopo/afairesi-elion-spilon/",
+      "permanent": true
+    },
+    {
+      "source": "/mi-epemvatikes-texnikes/soma/eyriaggeies-somatos/",
+      "destination": "/mi-epemvatikes-texnikes/soma/eyriaggeies/",
+      "permanent": true
+    },
+    {
+      "source": "/mi-epemvatikes-texnikes/soma/panades-somatos-laser/",
+      "destination": "/mi-epemvatikes-texnikes/soma/panades-laser/",
+      "permanent": true
+    },
+    {
+      "source": "/mi-epemvatikes-texnikes/soma/nimata-somatos/",
+      "destination": "/mi-epemvatikes-texnikes/soma/",
+      "permanent": true
+    },
+    {
+      "source": "/category/:slug/",
+      "destination": "/iatrika-nea-arthra/",
+      "permanent": true
+    },
+    {
+      "source": "/category/:slug/page/:n/",
+      "destination": "/iatrika-nea-arthra/",
+      "permanent": true
+    },
+    {
+      "source": "/author/:slug/",
+      "destination": "/plastikos-xeirourgos/",
+      "permanent": true
+    },
+    {
+      "source": "/feed/",
+      "destination": "/iatrika-nea-arthra/",
+      "permanent": true
+    },
+    {
+      "source": "/comments/feed/",
+      "destination": "/iatrika-nea-arthra/",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap_index.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/page-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/post-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/category-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(img|video)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(css|js)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(llms.txt|llms-full.txt)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?<sub>.*)\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+__pycache__/
+.DS_Store
+.vercel
+# τα πρωτότυπα .mov (270 MB) μένουν στο Drive· στο repo και στο site μπαίνουν τα συμπιεσμένα mp4 του src/assets/video
+content/media-src/*.mov
