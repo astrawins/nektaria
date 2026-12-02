@@ -14,6 +14,7 @@ content/images.json   διαστάσεις εικόνων/βίντεο (το γ�
 src/assets/           css, js, έτοιμες εικόνες webp, βίντεο mp4
 tools/fetch.py        ξανατραβάει περιεχόμενο και εικόνες από το WordPress
 tools/media.py        webp, πορτρέτα σε 3 μεγέθη, βίντεο H.264 720p, posters (macOS: sips, cwebp, ffmpeg)
+tools/glyphs.sh       τα γραμμικά σκίτσα του παλιού site → src/assets/img/g-*.webp (διαφανή, για μάσκα CSS· ffmpeg, cwebp)
 tools/check.py        έλεγχος: σύνδεσμοι, JSON-LD, τίτλοι, περιγραφές, h1, alt
 site/                 ← ΤΟ ΠΑΡΑΔΟΤΕΟ
 ```

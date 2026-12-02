@@ -24,32 +24,33 @@ SITE = dict(
 
 # ── Δομή υπηρεσιών: ίδια URL με το WordPress ─────────────────────────────────
 # (path ομάδας, τίτλος, τίτλος καρτέλας, περιγραφή, [slugs με τη σειρά του μενού])
+# glyph: γραμμικό σκίτσο του παλιού site, src/assets/img/g-<όνομα>.webp
 GROUPS = [
-    dict(path="plastiki-xeirourgiki/prosopo", hub="plastiki-xeirourgiki", tab="Πρόσωπο",
+    dict(path="plastiki-xeirourgiki/prosopo", glyph="prosopo", hub="plastiki-xeirourgiki", tab="Πρόσωπο",
          title="Πλαστική χειρουργική προσώπου",
          intro="Επεμβάσεις για τα βλέφαρα, τη μύτη, το πηγούνι, τα αυτιά και τη χαλάρωση του προσώπου και του λαιμού, "
                "καθώς και αφαίρεση σπίλων. Κάθε σελίδα εξηγεί τη διαδικασία, την προετοιμασία, την ανάρρωση και τις συχνές ερωτήσεις.",
          items=["vlefaroplastiki", "lifting-prosopou-laimou-face-lift", "rinoplastiki-plastiki-mytis",
                 "otoplastiki-plastiki-aytion", "geneioplastiki-pogonoplastiki", "autometamosxeusi-lipous",
                 "afairesi-elion-spilon"]),
-    dict(path="plastiki-xeirourgiki/stithos", hub="plastiki-xeirourgiki", tab="Στήθος",
+    dict(path="plastiki-xeirourgiki/stithos", glyph="stithos", hub="plastiki-xeirourgiki", tab="Στήθος",
          title="Πλαστική χειρουργική στήθους",
          intro="Αυξητική, ανόρθωση και μείωση στήθους, αποκατάσταση μαστού μετά από μαστεκτομή και αντιμετώπιση της "
                "γυναικομαστίας. Η γιατρός είναι μέλος της Ελληνικής Μαστολογικής Εταιρείας.",
          items=["auxitiki-plastiki-stithous", "anorthosi-stithous", "meiotiki-meiosi-stithous",
                 "apokatastasi-mastou-meta-apo-mastektomi", "gynaikomastia"]),
-    dict(path="plastiki-xeirourgiki/soma", hub="plastiki-xeirourgiki", tab="Σώμα",
+    dict(path="plastiki-xeirourgiki/soma", glyph="soma", hub="plastiki-xeirourgiki", tab="Σώμα",
          title="Πλαστική χειρουργική σώματος",
          intro="Λιποαναρρόφηση, κοιλιοπλαστική, βραχιονοπλαστική, ανόρθωση μηρών και λιπομεταφορά, μαζί με τη "
                "χειρουργική αντιμετώπιση του καρκίνου του δέρματος.",
          items=["lipoanarrofisi", "koilioplastiki", "vraxionoplastiki", "anorthosi-miron",
                 "lipometafora-fat-grafting", "dermatikos-karkinos"]),
-    dict(path="mi-epemvatikes-texnikes/prosopo", hub="mi-epemvatikes-texnikes", tab="Ενέσιμα προσώπου",
+    dict(path="mi-epemvatikes-texnikes/prosopo", glyph="enesima", hub="mi-epemvatikes-texnikes", tab="Ενέσιμα προσώπου",
          title="Μη επεμβατικές τεχνικές προσώπου",
          intro="Botox – Dysport, υαλουρονικό οξύ και μεσοθεραπεία (ετερόλογη και αυτόλογη PRP): θεραπείες χωρίς νυστέρι "
                "που γίνονται στο ιατρείο.",
          items=["botox-dysport", "yalouroniko-oksy", "mesotherapeia-prosopou-prp"]),
-    dict(path="mi-epemvatikes-texnikes/laser", hub="mi-epemvatikes-texnikes", tab="Laser",
+    dict(path="mi-epemvatikes-texnikes/laser", glyph="laser", hub="mi-epemvatikes-texnikes", tab="Laser",
          title="Μη επεμβατικές τεχνικές laser",
          intro="Αποτρίχωση με laser και αφαίρεση τατουάζ, με τον τύπο laser που ταιριάζει σε κάθε περίπτωση.",
          items=["apotrixosi", "afairesi-tatouaz"]),
@@ -61,13 +62,13 @@ GROUPS = [
 
 HUBS = {
     "plastiki-xeirourgiki": dict(
-        title="Πλαστική χειρουργική", nav="Πλαστική χειρουργική",
+        glyph="xeirourgiki", title="Πλαστική χειρουργική", nav="Πλαστική χειρουργική",
         h1="Πλαστική χειρουργική στην Αθήνα: πρόσωπο, στήθος, σώμα",
         intro="Η πλαστική χειρουργική για το πρόσωπο, το στήθος και το σώμα αφορά όσους θέλουν αναδιαμόρφωση, "
               "αναζωογόνηση ή επανόρθωση. Η Δρ. Νεκταρία Λαμπρινάκη, ειδικευμένη πλαστικός χειρουργός από το 2000, "
               "εξετάζει κάθε περίπτωση στο ιατρείο της στο Νέο Ψυχικό και προτείνει την τεχνική που ταιριάζει."),
     "mi-epemvatikes-texnikes": dict(
-        title="Μη επεμβατικές τεχνικές", nav="Χωρίς νυστέρι",
+        glyph="derma", title="Μη επεμβατικές τεχνικές", nav="Χωρίς νυστέρι",
         h1="Μη επεμβατικές τεχνικές: θεραπείες χωρίς νυστέρι",
         intro="Θεραπείες χωρίς νυστέρι για όσους θέλουν να αποφύγουν ή να καθυστερήσουν μια επέμβαση: ενέσιμες "
               "θεραπείες προσώπου, laser και αντιμετώπιση αγγειακών και μελαγχρωματικών βλαβών του δέρματος. "
@@ -172,9 +173,6 @@ TESTIMONIALS = [
      "διεξοδικά και με ενημέρωσε για ΟΛΑ. Την εμπιστεύτηκα και τώρα απολαμβάνω τα τέλεια αποτελέσματα της λιποαναρρόφησης!"),
     ("Ελένη Ζ.", "Ρινοπλαστική",
      "10 ημέρες μετά την ρινοπλαστική και είμαι πολύ καλά. Όλα έγιναν όπως έπρεπε. Συστήνω την κυρία Λαμπρινάκη ανεπιφύλακτα."),
-    ("Νεκτάριος Π.", "Μεταμόσχευση μαλλιών",
-     "Από 28 ετών, αντιμετώπιζα μεγάλο πρόβλημα τριχόπτωσης που είχε επηρεάσει όλη μου τη ζωή. Έκανα μεταμόσχευση "
-     "μαλλιών με την γιατρό, χωρίς να πονέσω και κυρίως χωρίς να ταλαιπωρηθώ! Ευχαριστώ πολύ για όλα!"),
 ]
 
 # ── Περιοχές γύρω από το ιατρείο (τοπικές σελίδες) ───────────────────────────

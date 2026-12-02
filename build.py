@@ -118,6 +118,13 @@ VALID = set()   # έγκυρα εσωτερικά path, συμπληρώνετα
 ALIAS = {a: b for a, b in REDIRECTS if ":" not in a}
 
 
+def glyph(name, cls=""):
+    """Γραμμικό σκίτσο του παλιού site. Το PNG γίνεται μάσκα, ώστε να παίρνει το χρώμα του κειμένου."""
+    if not name:
+        return ""
+    return f'<span class="glyph{" " + cls if cls else ""}" style="--g:url(/assets/img/g-{name}.webp)" aria-hidden="true"></span>'
+
+
 def link(href):
     href = href.strip()
     if not href or href.startswith("#"):
@@ -538,13 +545,16 @@ EXPLORER = [
 ]
 
 
+EX_GLYPH = {"prosopo": "prosopo", "stithos": "stithos", "soma": "soma", "xoris": "enesima"}
+
+
 def explorer():
     tabs = panels = ""
     for i, (key, label, groups, more) in enumerate(EXPLORER):
         paths = [f"{g['path']}/{s}" for g in GROUPS if g["path"] in groups for s in g["items"]]
         sel = "true" if i == 0 else "false"
         tabs += (f'<button role="tab" type="button" id="tab-{key}" aria-controls="panel-{key}" aria-selected="{sel}" '
-                 f'{"" if i == 0 else "tabindex=-1"}>{label}<span>{len(paths)}</span></button>')
+                 f'{"" if i == 0 else "tabindex=-1"}>{glyph(EX_GLYPH[key])}<b>{label}<span>{len(paths)}</span></b></button>')
         rows = "".join(
             f'<li><a href="/{p}/"><span class="ex-t">{e(SERVICES[p]["short"])}</span>'
             f'<span class="ex-d">{e(SERVICES[p]["card"])}</span>{ICON["arrow"]}</a></li>' for p in paths)
@@ -764,7 +774,7 @@ def build_group(g):
     cards = "".join(service_card(f"{g['path']}/{x}", h="h2") for x in g["items"])
     others = "".join(f'<li><a href="/{o["path"]}/">{e(o["title"])}</a></li>' for o in GROUPS if o is not g)
     trail = [("Αρχική", "/"), (hub["title"], f"/{g['hub']}/"), (g["tab"], url)]
-    body = f'''<header class="page-head">{crumbs(trail)}<h1>{e(g["title"])}</h1><p class="lead">{e(g["intro"])}</p></header>
+    body = f'''<header class="page-head{" has-glyph" if g.get("glyph") else ""}">{crumbs(trail)}<div><h1>{e(g["title"])}</h1><p class="lead">{e(g["intro"])}</p></div>{glyph(g.get("glyph"))}</header>
 <section class="sec" aria-label="{e(g["title"])}"><ul class="cards">{cards}</ul></section>
 <section class="sec" aria-labelledby="oth-h"><h2 id="oth-h">Άλλες κατηγορίες</h2><ul class="chips">{others}</ul></section>
 {cta()}'''
@@ -787,11 +797,13 @@ def build_hub(key, hub):
         if g["hub"] != key:
             continue
         cards = "".join(service_card(f"{g['path']}/{x}") for x in g["items"])
-        blocks += (f'<section class="sec" aria-labelledby="g-{g["path"].split("/")[-1]}"><div class="sec-head">'
+        blocks += (f'<section class="sec" aria-labelledby="g-{g["path"].split("/")[-1]}"><div class="sec-top"><div class="sec-head">'
                    f'<h2 id="g-{g["path"].split("/")[-1]}"><a href="/{g["path"]}/">{e(g["title"])}</a></h2><p>{e(g["intro"])}</p></div>'
+                   f'{glyph(g.get("glyph"))}</div>'
                    f'<ul class="cards">{cards}</ul></section>')
     trail = [("Αρχική", "/"), (hub["title"], url)]
-    body = f'<header class="page-head">{crumbs(trail)}<h1>{e(hub["h1"])}</h1><p class="lead">{e(hub["intro"])}</p></header>{blocks}{cta()}'
+    body = (f'<header class="page-head has-glyph">{crumbs(trail)}<div><h1>{e(hub["h1"])}</h1><p class="lead">{e(hub["intro"])}</p></div>'
+            f'{glyph(hub["glyph"])}</header>{blocks}{cta()}')
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "@id": D + url, "url": D + url, "name": hub["h1"],
           "description": hub["intro"], "inLanguage": "el", "isPartOf": {"@id": D + "/#website"},
           "mainEntity": {"@type": "ItemList", "itemListElement": [

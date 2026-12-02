@@ -121,10 +121,25 @@ svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-wi
 .sec-head p { margin: 1rem 0 0; color: var(--muted); font-size: 1.1rem; }
 .sec > h2 { margin-bottom: 1.5rem; }
 
+/* γραμμικά σκίτσα του παλιού site: μάσκα, ώστε να παίρνουν το χρώμα της παλέτας */
+.glyph { display: block; flex: none; width: var(--gs, 150px); aspect-ratio: 1; background: currentColor;
+  -webkit-mask: var(--g) center / contain no-repeat; mask: var(--g) center / contain no-repeat; }
+.sec-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; margin-bottom: clamp(1.8rem, 4vw, 3rem); }
+.sec-top .sec-head { margin-bottom: 0; }
+.sec-top .glyph, .page-head .glyph { color: var(--ink-2); opacity: .8; }
+.page-head.has-glyph { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2rem; align-items: end; }
+.page-head.has-glyph .crumbs { grid-column: 1 / -1; }
+.page-head .glyph { --gs: clamp(120px, 14vw, 170px); }
+
 /* explorer */
 .ex-tabs { display: flex; flex-wrap: wrap; gap: .3rem 2.2rem; border-bottom: 1px solid var(--line); }
-.ex-tabs button { position: relative; font-family: var(--serif); font-size: clamp(1.5rem, 2.8vw, 2.5rem); padding: .4rem 0 .9rem; color: var(--muted); transition: color .25s; display: flex; align-items: baseline; gap: .45rem; }
-.ex-tabs button span { font: 500 .8rem var(--sans); color: var(--violet); }
+.ex-tabs { align-items: flex-end; }
+.ex-tabs button { position: relative; font-family: var(--serif); font-size: clamp(1.5rem, 2.8vw, 2.5rem); padding: .4rem 0 .9rem; color: var(--muted); transition: color .25s; display: flex; flex-direction: column; align-items: flex-start; gap: .7rem; text-align: left; }
+.ex-tabs button b { font-weight: inherit; display: flex; align-items: baseline; gap: .45rem; }
+.ex-tabs button b span { font: 500 .8rem var(--sans); color: var(--violet); }
+.ex-tabs .glyph { --gs: clamp(60px, 8vw, 108px); opacity: .55; transition: opacity .25s, transform .45s var(--ease); transform-origin: left bottom; }
+.ex-tabs button[aria-selected="true"] .glyph, .ex-tabs button:hover .glyph { opacity: 1; }
+.ex-tabs button[aria-selected="true"] .glyph { color: var(--violet); }
 .ex-tabs button::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; border-top: 2px dashed var(--violet); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
 .ex-tabs button[aria-selected="true"] { color: var(--ink); }
 .ex-tabs button[aria-selected="true"]::after { transform: none; }
@@ -186,7 +201,7 @@ svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-wi
 .nap a { text-decoration-style: dashed; }
 
 /* μαρτυρίες */
-.quote-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3.5rem); }
+.quote-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3.5rem); }
 .quote { margin: 0; border-top: 1.5px dashed var(--violet); padding-top: 1.5rem; display: flex; flex-direction: column; }
 .quote blockquote { margin: 0 0 1.5rem; }
 .quote blockquote p { font-family: var(--serif); font-style: italic; font-size: clamp(1.15rem, 1.6vw, 1.42rem); line-height: 1.42; margin: 0; }
@@ -451,6 +466,10 @@ dialog::backdrop { background: rgba(30, 22, 56, .55); backdrop-filter: blur(6px)
   .reel-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -1.25rem; padding: 0 1.25rem 1rem; scrollbar-width: none; }
   .reel-row .reel { flex: 0 0 72%; scroll-snap-align: center; margin-top: 0 !important; }
   .quote-row { grid-template-columns: 1fr; }
+  .sec-top { flex-direction: column-reverse; align-items: flex-start; gap: 1.2rem; }
+  .sec-top .glyph { --gs: 92px; }
+  .page-head.has-glyph { grid-template-columns: 1fr; }
+  .page-head.has-glyph .glyph { --gs: 92px; grid-row: 2; margin-bottom: 1.2rem; }
   .svc-body { grid-template-columns: 1fr; }
   .toc { position: static; max-height: none; border: 1px solid var(--line); border-radius: 16px; padding: 1.1rem 1.2rem; }
   .toc .btn { display: none; }
