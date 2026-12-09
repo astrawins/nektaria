@@ -469,6 +469,10 @@ dialog::backdrop { background: rgba(42, 10, 22, .55); backdrop-filter: blur(6px)
   .hero-in { grid-template-columns: 1fr; min-height: 0; gap: 0; }
   .hero-copy { padding-bottom: 2.5rem; }
   .hero-photo { width: min(82%, 400px); justify-self: center; }
+  /* στο κινητό η φωτογραφία μένει ολόκληρη: χωρίς τη λωρίδα σάρωσης, το 3D και το άνοιγμα από κάτω προς τα πάνω */
+  .hero-photo { transform-style: flat; will-change: auto; transform: none !important; }
+  .scan { display: none; }
+  .js .hero-photo { animation: fade .9s .2s var(--ease) both; opacity: 0; }
   .hero-facts { grid-template-columns: 1fr 1fr; }
   .hero-facts div:nth-child(3) { border-left: 0; padding-left: 0; }
   .hero-facts div:nth-child(n+3) { border-top: 1px solid var(--line-light); }
