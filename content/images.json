@@ -29,11 +29,6 @@
   "w": 1600,
   "h": 1149
  },
- "2019-01-therapeies-prosopou.png": {
-  "file": "2019-01-therapeies-prosopou.webp",
-  "w": 350,
-  "h": 350
- },
  "2019-01-mi-epemvatikes-texhnikes.png": {
   "file": "2019-01-mi-epemvatikes-texhnikes.webp",
   "w": 350,
@@ -56,6 +51,11 @@
  },
  "2019-01-plastiki-xirourgikh.png": {
   "file": "2019-01-plastiki-xirourgikh.webp",
+  "w": 350,
+  "h": 350
+ },
+ "2019-01-therapeies-prosopou.png": {
+  "file": "2019-01-therapeies-prosopou.webp",
   "w": 350,
   "h": 350
  },
@@ -578,6 +578,22 @@
    "h": 1280,
    "seconds": 58,
    "bytes": 8343509
+  },
+  "asfaleia-giatrou": {
+   "file": "asfaleia-giatrou.mp4",
+   "poster": "video-asfaleia-giatrou.jpg",
+   "w": 720,
+   "h": 1280,
+   "seconds": 56,
+   "bytes": 8147005
+  },
+  "karkinos-mastou": {
+   "file": "karkinos-mastou.mp4",
+   "poster": "video-karkinos-mastou.jpg",
+   "w": 720,
+   "h": 1280,
+   "seconds": 145,
+   "bytes": 19454389
   }
  }
 }

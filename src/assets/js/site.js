@@ -111,6 +111,25 @@
   });
 
   /* βίντεο: ένα τη φορά */
+  // βελάκια της σειράς βίντεο
+  var row = $('[data-reel-row]');
+  if (row) {
+    var steps = $$('[data-reel-step]');
+    var sync = function () {
+      var max = row.scrollWidth - row.clientWidth - 2;
+      steps.forEach(function (b) { b.disabled = b.dataset.reelStep < 0 ? row.scrollLeft <= 2 : row.scrollLeft >= max; });
+      if (max <= 0) steps.forEach(function (b) { b.hidden = true; });
+    };
+    steps.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var card = $('.reel', row);
+        row.scrollBy({ left: b.dataset.reelStep * (card ? card.offsetWidth + 24 : row.clientWidth * .8), behavior: 'smooth' });
+      });
+    });
+    row.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  }
   $$('.reel').forEach(function (reel) {
     var v = $('video', reel), b = $('.reel-play', reel);
     if (!v || !b) return;

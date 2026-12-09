@@ -322,7 +322,7 @@ def head(*, title, desc, url, jsonld, og_image=None, kind="website", noindex=Fal
 <meta name="description" content="{e(desc, quote=True)}">
 <meta name="robots" content="{robots}">
 <meta name="author" content="{SITE['doctor']}">
-<meta name="theme-color" content="#1E1638">
+<meta name="theme-color" content="#FAF4F5">
 <link rel="canonical" href="{D}{url}">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -375,7 +375,7 @@ def header(active=""):
     return f'''<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
 <header class="top" data-top>
 <a class="brand" href="/" aria-label="Νεκταρία Λαμπρινάκη, Πλαστικός Χειρουργός: αρχική">
-<span class="brand-name">Νεκταρία Λαμπρινάκη</span><span class="brand-role">Πλαστικός χειρουργός</span></a>
+<img class="brand-logo" src="/assets/img/logo.webp" width="520" height="103" alt="Νεκταρία Λαμπρινάκη, Πλαστικός Χειρουργός"></a>
 <nav class="nav" aria-label="Κύρια πλοήγηση"><ul>{items}</ul></nav>
 <div class="top-act">
 <button class="icon-btn" type="button" data-search-open aria-label="Αναζήτηση">{ICON["search"]}</button>
@@ -427,7 +427,7 @@ def overlays():
             inner += f'<p class="m-sub"><a href="/{g["path"]}/">{e(g["tab"])}</a></p><ul>{links}</ul>'
         groups += f'<details><summary>{e(h["nav"])}</summary><div class="m-in"><p class="m-all"><a href="/{hub}/">Όλες: {e(h["title"].lower())}</a></p>{inner}</div></details>'
     return f'''<dialog class="menu" data-menu aria-label="Μενού">
-<div class="menu-head"><span class="brand-name">Νεκταρία Λαμπρινάκη</span>
+<div class="menu-head"><img class="brand-logo" src="/assets/img/logo.webp" width="520" height="103" alt="Νεκταρία Λαμπρινάκη, Πλαστικός Χειρουργός">
 <button class="icon-btn" type="button" data-close aria-label="Κλείσιμο μενού">{ICON["close"]}</button></div>
 <nav aria-label="Μενού κινητού">{groups}
 <a class="m-link" href="/plastikos-xeirourgos/">Η γιατρός</a><a class="m-link" href="/video/">Βίντεο</a>
@@ -618,8 +618,11 @@ def build_home():
 
 <section class="sec reels" aria-labelledby="vid-h">
 <div class="sec-head"><h2 id="vid-h">Η γιατρός εξηγεί</h2>
-<p>Σύντομα βίντεο, γυρισμένα στο ιατρείο.</p></div>
-<div class="reel-row">{reels}</div>
+<p>Σύντομα βίντεο: η γιατρός απαντά σε όσα ρωτούν συχνά οι ασθενείς.</p>
+<div class="reel-nav"><button class="icon-btn" type="button" data-reel-step="-1" aria-label="Προηγούμενα βίντεο">{ICON["arrow"]}</button>
+<button class="icon-btn" type="button" data-reel-step="1" aria-label="Επόμενα βίντεο">{ICON["arrow"]}</button>
+<a class="more" href="/video/">Όλα τα βίντεο{ICON["arrow"]}</a></div></div>
+<div class="reel-row" data-reel-row>{reels}</div>
 </section>
 
 <section class="sec clinic" aria-labelledby="cl-h">
@@ -912,11 +915,11 @@ def build_video():
     trail = [("Αρχική", "/"), ("Βίντεο", url)]
     rows = ""
     for v in VIDEOS:
-        extra = f'<p><a class="more" href="/{v["service"]}/">Η σελίδα της επέμβασης{ICON["arrow"]}</a></p>' if v["service"] else \
-            f'<p><a class="more" href="/epikinonia/">Πώς θα έρθετε{ICON["arrow"]}</a></p>'
+        href, label = (f'/{v["service"]}/', "Η σελίδα της επέμβασης") if v["service"] else v.get("link", ("/epikinonia/", "Πώς θα έρθετε"))
+        extra = f'<p><a class="more" href="{href}">{label}{ICON["arrow"]}</a></p>'
         rows += video_block(v, h="h2").replace("</figcaption>", extra + "</figcaption>")
-    desc = "Βίντεο της πλαστικού χειρουργού Νεκταρίας Λαμπρινάκη: βλεφαροπλαστική, μειωτική μαστών και ξενάγηση στο ιατρείο στο Νέο Ψυχικό."
-    body = f'<header class="page-head">{crumbs(trail)}<h1>Βίντεο: η γιατρός εξηγεί</h1><p class="lead">Σύντομα βίντεο, γυρισμένα στο ιατρείο.</p></header><section class="sec"><div class="reel-row">{rows}</div></section>{cta()}'
+    desc = "Βίντεο της πλαστικού χειρουργού Νεκταρίας Λαμπρινάκη: καρκίνος του μαστού, ασφάλεια, βλεφαροπλαστική, μειωτική μαστών, το ιατρείο."
+    body = f'<header class="page-head">{crumbs(trail)}<h1>Βίντεο: η γιατρός εξηγεί</h1><p class="lead">Σύντομα βίντεο: η γιατρός απαντά σε όσα ρωτούν συχνά οι ασθενείς.</p></header><section class="sec"><div class="reel-row">{rows}</div></section>{cta()}'
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "@id": D + url, "url": D + url, "name": "Βίντεο",
           "inLanguage": "el", "mainEntity": {"@type": "ItemList", "itemListElement": [
               {"@type": "ListItem", "position": i + 1, "item": video_ld(v)} for i, v in enumerate(VIDEOS)]}}
@@ -1157,9 +1160,9 @@ def redirect_files():
     write("/.htaccess", "\n".join(lines) + "\n")
 
 
-FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1E1638"/>'
-           '<path d="M14 40c8-18 28-18 36 0" fill="none" stroke="#B9CDE8" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/>'
-           '<text x="32" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="#fff">Λ</text></svg>')
+# το σήμα του logo (πρόσωπο και τόξα), χωρίς το κείμενο: content/emblem-128.png
+FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><image width="128" height="128" href="data:image/png;base64,'
+           + __import__("base64").b64encode(open(os.path.join(HERE, "content", "emblem-128.png"), "rb").read()).decode() + '"/></svg>')
 
 
 def assets():

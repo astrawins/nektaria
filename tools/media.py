@@ -5,7 +5,7 @@
 
 content/img-src/*      → src/assets/img/<όνομα>.webp   (έως 1600px)
 content/media-src/*.jpeg → src/assets/img/dr-N-{480,900,1400}.webp + .jpg (πορτρέτα)
-content/media-src/*.mov  → src/assets/video/<όνομα>.mp4 (720×1280 H.264) + poster
+content/media-src/*.mov|.mp4 → src/assets/video/<όνομα>.mp4 (720×1280 H.264) + poster
 Γράφει content/images.json με τις διαστάσεις, ώστε το build να μη χρειάζεται εργαλεία εικόνας.
 Ό,τι υπάρχει ήδη δεν ξαναφτιάχνεται.
 """
@@ -81,12 +81,13 @@ def main():
         manifest[f"dr-{i}"] = dict(file=f"dr-{i}", w=w, h=h, sizes=sizes, jpg=f"dr-{i}.jpg",
                                    jpg_size=list(size(jpg)))
 
-    # βίντεο
-    videos = {}
+    # βίντεο: κρατάμε όσα υπάρχουν ήδη στο manifest (τα πρωτότυπα .mov δεν είναι στο repo)
+    old = os.path.join(ROOT, "content", "images.json")
+    videos = json.load(open(old, encoding="utf-8")).get("_videos", {}) if os.path.exists(old) else {}
     for name in sorted(os.listdir(SRC_MEDIA)):
-        if not name.endswith(".mov"):
+        if not name.endswith((".mov", ".mp4")):
             continue
-        base = name[:-4].replace("video-", "")
+        base = os.path.splitext(name)[0].replace("video-", "")
         src = os.path.join(SRC_MEDIA, name)
         mp4 = os.path.join(OUT_VID, base + ".mp4")
         poster = os.path.join(OUT_IMG, f"video-{base}.jpg")
